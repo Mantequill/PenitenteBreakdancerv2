@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://cakg4yj24uwbw"]
+
+[ext_resource type="AudioStream" uid="uid://bve80ldutpsbx" path="res://01_assets/03_sound/02_music/batting_show_audio.mp3" id="1_d5kjr"]
+[ext_resource type="Script" uid="uid://dhdjffd2th4mm" path="res://02_scenes/02_objects/rhythm_manager.gd" id="1_nwicq"]
+
+[node name="rhythm_manager" type="AudioStreamPlayer"]
+stream = ExtResource("1_d5kjr")
+script = ExtResource("1_nwicq")
+bpm = null
+measures = null
+
+[node name="quaver_timer" type="Timer" parent="."]
+
+[node name="semiquaver_timer" type="Timer" parent="."]
+
+[node name="start_timer" type="Timer" parent="."]
+
+[node name="debugLabel" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 27.0
+offset_right = 103.0
+offset_bottom = 76.0
+text = "measure:
+beat:"
+
+[node name="figure_timers" type="Node2D" parent="."]
+
+[node name="crochet_timer" type="Timer" parent="figure_timers"]
+
+[connection signal="timeout" from="start_timer" to="." method="_on_start_timer_timeout"]

@@ -1,0 +1,175 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjskngxk4j4qe"]
+
+[ext_resource type="Texture2D" uid="uid://ceswxfoul456l" path="res://icon.svg" id="2_1pn1v"]
+
+[sub_resource type="GDScript" id="GDScript_vyetd"]
+script/source = "extends Node2D
+
+@onready var rhythmManager = $\"../rhythm_manager\" #preload(\"res://02_scenes/02_objects/rhythm_manager.tscn\")
+@onready var player = $\"../player\"
+@onready var sprite = $enemySprite
+@onready var animPlayer = $enemyAnimPlayer
+@onready var attackMarker = $attackMarker
+
+@export var attackBeat: int = 5
+@export var attackAmount: int = 3
+
+var initialPosition:Vector2 = self.position
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	rhythmManager.beat.connect(on_beat)
+	rhythmManager.measure.connect(on_measure)
+	
+
+func squash():
+	animPlayer.play(\"bobbing_anim\")
+	
+func attack():
+	# self.position = player.rightAttackSpot.position
+	animPlayer.play(\"attack_anim\")
+
+func on_beat(_currentBeat): # el _ en _currentBeat es para que deje de dar por culo con la alarma de que no se llama a la variable
+	if attackBeat <= _currentBeat and _currentBeat < attackBeat + attackAmount: #comprobar si hay que atacar
+		attack()
+	else:
+		squash()
+		#self.position = initialPosition
+
+func on_measure(_currentMeasure):
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+#func _process(delta: float) -> void:
+	#pass
+"
+
+[sub_resource type="Animation" id="Animation_1pn1v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0.6509804, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wfll2"]
+resource_name = "attack_anim"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.00011901642, 0.1, 0.22767486, 0.24959582),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-66.375, 0), Vector2(0, 0), Vector2(-66.375, 0), Vector2(-66.375, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.22767486, 0.24959582),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.72, 0.32), Vector2(1.72, 0.32), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_a8ddj"]
+resource_name = "bobbing_anim"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 0.5), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0.6509804, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wfll2"]
+_data = {
+&"RESET": SubResource("Animation_1pn1v"),
+&"attack_anim": SubResource("Animation_wfll2"),
+&"bobbing_anim": SubResource("Animation_a8ddj")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pn1v"]
+size = Vector2(183, 20)
+
+[node name="baseEnemy" type="Node2D"]
+script = SubResource("GDScript_vyetd")
+
+[node name="enemyAnimPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../enemySprite")
+libraries = {
+&"": SubResource("AnimationLibrary_wfll2")
+}
+
+[node name="enemySprite" type="Sprite2D" parent="."]
+self_modulate = Color(0, 0.6509804, 1, 1)
+texture = ExtResource("2_1pn1v")
+
+[node name="Icon" type="Sprite2D" parent="enemySprite"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-81.5, 2.3841858e-07)
+scale = Vector2(1.4296875, 0.15625)
+texture = ExtResource("2_1pn1v")
+
+[node name="Area2D" type="Area2D" parent="enemySprite"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemySprite/Area2D"]
+position = Vector2(-81.5, 0)
+shape = SubResource("RectangleShape2D_1pn1v")

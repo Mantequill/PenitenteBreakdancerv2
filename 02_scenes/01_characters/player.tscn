@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://csv2ogp473m0u"]
+
+[ext_resource type="Script" uid="uid://cofc0oqsx6b8u" path="res://02_scenes/01_characters/player.gd" id="1_8nxsv"]
+[ext_resource type="Texture2D" uid="uid://ceswxfoul456l" path="res://icon.svg" id="1_un0qr"]
+
+[sub_resource type="Animation" id="Animation_8nxsv"]
+resource_name = "Parry"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.019653475, 0.02, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.25, 0.75), Vector2(2.189, 0.586), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e8lch"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.8, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nd3oh"]
+_data = {
+&"Parry": SubResource("Animation_8nxsv"),
+&"RESET": SubResource("Animation_e8lch")
+}
+
+[node name="player" type="Node2D"]
+script = ExtResource("1_8nxsv")
+
+[node name="PlaceHolder" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 1)
+texture = ExtResource("1_un0qr")
+
+[node name="animPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../PlaceHolder")
+libraries = {
+&"": SubResource("AnimationLibrary_nd3oh")
+}
+
+[node name="parryCooldown" type="Timer" parent="."]
+wait_time = 0.1
+
+[connection signal="timeout" from="parryCooldown" to="." method="_on_parry_cooldown_timeout"]

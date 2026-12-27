@@ -1,0 +1,97 @@
+[gd_scene load_steps=10 format=3 uid="uid://domhta5hubogc"]
+
+[ext_resource type="Script" uid="uid://biodkuypek5da" path="res://02_scenes/01_characters/base_enemyv2.gd" id="1_q8ed7"]
+[ext_resource type="Texture2D" uid="uid://ceswxfoul456l" path="res://icon.svg" id="2_icr60"]
+[ext_resource type="Texture2D" uid="uid://bkscsk4qev05m" path="res://01_assets/01_sprites/00_placeholders/gumba.jpg" id="2_lhmwl"]
+
+[sub_resource type="Animation" id="Animation_1pn1v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wfll2"]
+resource_name = "attack_anim"
+length = 0.25
+
+[sub_resource type="Animation" id="Animation_a8ddj"]
+resource_name = "bobbing_anim"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.5, 0.5), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_icr60"]
+resource_name = "telegraph_anim"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.445, 2.395), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wfll2"]
+_data = {
+&"RESET": SubResource("Animation_1pn1v"),
+&"attack_anim": SubResource("Animation_wfll2"),
+&"bobbing_anim": SubResource("Animation_a8ddj"),
+&"telegraph_anim": SubResource("Animation_icr60")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1pn1v"]
+size = Vector2(183, 20)
+
+[node name="baseEnemy" type="Node2D"]
+script = ExtResource("1_q8ed7")
+
+[node name="enemyAnimPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../enemySprite")
+libraries = {
+&"": SubResource("AnimationLibrary_wfll2")
+}
+
+[node name="enemySprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_lhmwl")
+
+[node name="AttackHitbox" type="Area2D" parent="enemySprite"]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemySprite/AttackHitbox"]
+position = Vector2(-81.5, 0)
+shape = SubResource("RectangleShape2D_1pn1v")
+
+[node name="Icon" type="Sprite2D" parent="enemySprite/AttackHitbox"]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-81.5, 2.3841858e-07)
+scale = Vector2(1.4296875, 0.15625)
+texture = ExtResource("2_icr60")
+
+[node name="attackDurationTimer" type="Timer" parent="."]
+wait_time = 0.2
+
+[connection signal="timeout" from="attackDurationTimer" to="." method="_on_attack_duration_timer_timeout"]
