@@ -1,7 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://r6m2we1oc3lr"]
+[gd_scene load_steps=8 format=3 uid="uid://r6m2we1oc3lr"]
 
 [ext_resource type="Script" uid="uid://by6felh5raoq7" path="res://02_scenes/02_objects/entity_manager.gd" id="1_xxbdp"]
 [ext_resource type="PackedScene" uid="uid://csv2ogp473m0u" path="res://02_scenes/01_characters/player.tscn" id="3_4rjxj"]
+[ext_resource type="Shader" uid="uid://qvalovk7523v" path="res://02_scenes/02_objects/vignette_mat.gdshader" id="3_okw3b"]
+[ext_resource type="AudioStream" uid="uid://b27ayy3rdcpvu" path="res://01_assets/03_sound/01_sfx/PBD_attack_bad_v01.mp3" id="4_o3b7b"]
+[ext_resource type="AudioStream" uid="uid://8ubs4sabdp83" path="res://01_assets/03_sound/01_sfx/PBD_attack_good_v01.mp3" id="5_2re55"]
+[ext_resource type="AudioStream" uid="uid://bk6fb68bv2y" path="res://01_assets/03_sound/01_sfx/PBD_attack_none_v01.mp3" id="6_g5uwh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_y66a1"]
+shader = ExtResource("3_okw3b")
+shader_parameter/outerRadius = 1.0370000492575
+shader_parameter/MainAlpha = 0.0
+shader_parameter/vignette_color = Color(1, 0, 0, 1)
 
 [node name="entityManager" type="Node2D"]
 script = ExtResource("1_xxbdp")
@@ -14,3 +24,42 @@ position = Vector2(147.51, 403)
 
 [node name="rightAttackMarker" type="Marker2D" parent="."]
 position = Vector2(528.49, 403)
+
+[node name="rightAttackMarker2" type="Marker2D" parent="."]
+position = Vector2(883.79, 403)
+
+[node name="MainCam" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="CanvasLy" type="CanvasLayer" parent="MainCam"]
+
+[node name="Vignette" type="ColorRect" parent="MainCam/CanvasLy"]
+material = SubResource("ShaderMaterial_y66a1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96416277, 0.4691621, 0.7054278, 1)
+
+[node name="playerParried" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="enemyAttacked" type="Timer" parent="."]
+wait_time = 0.05
+one_shot = true
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="PbdAttackBadV01" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("4_o3b7b")
+
+[node name="PbdAttackGoodV01" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_2re55")
+
+[node name="PbdAttackNoneV01" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("6_g5uwh")
+
+[connection signal="timeout" from="playerParried" to="." method="_on_player_parried_timeout"]
+[connection signal="timeout" from="enemyAttacked" to="." method="_on_enemy_attacked_timeout"]

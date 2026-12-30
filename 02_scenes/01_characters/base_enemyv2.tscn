@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bkscsk4qev05m" path="res://01_assets/01_sprites/00_placeholders/gumba.jpg" id="2_lhmwl"]
 [ext_resource type="Texture2D" uid="uid://dyxfy5b5smpar" path="res://01_assets/01_sprites/00_placeholders/gumbaDead.jpg" id="3_5lowy"]
 [ext_resource type="Texture2D" uid="uid://bymj81jyomvwh" path="res://01_assets/01_sprites/00_placeholders/gumbaTelegraph.jpg" id="4_5lowy"]
-[ext_resource type="AudioStream" uid="uid://pya5rm3tcvjs" path="res://01_assets/03_sound/01_sfx/dry-fart_3.mp3" id="7_gthhh"]
+[ext_resource type="AudioStream" uid="uid://dxb1xwa5bnn47" path="res://01_assets/03_sound/01_sfx/PBD_warning_4beats_v01.mp3" id="7_gthhh"]
 
 [sub_resource type="Animation" id="Animation_1pn1v"]
 length = 0.001

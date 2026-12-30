@@ -9,7 +9,7 @@ extends Node2D
 @onready var telegraphSfx = $telegraph
 
 
-@export var attackStartBeat: int = 9 #pulso en que se empieza a atacar
+@export var attackStartBeat: int = 5 #pulso en que se empieza a atacar
 
 ### variables usadas en el patrón de ataque
 var attackState = 0 # 0 = no atacando; 1 = telegrafiando; 2 = atacando
@@ -36,8 +36,9 @@ func squash():
 
 func hit():
 	emit_signal("attacked")
-	sprite.play("01_attacking")
 	attackDuration.start()
+	sprite.play("01_attacking")
+
 
 func telegraph():
 	sprite.play("02_telegraph")
@@ -53,7 +54,7 @@ func trigger_attack_pattern(attackPattern = basePattern):
 		hit()
 	#calcular timer para próximo ataque
 	if attackNumber < len(attackPattern):
-		currentAttackFigure = attackPattern[attackNumber]
+		currentAttackFigure = attackPattern[attackNumber-1]
 		if currentAttackFigure == 1: #negra
 			emit_signal("requestTimer", "crochet")
 		if currentAttackFigure == 2: #corchea
@@ -61,6 +62,11 @@ func trigger_attack_pattern(attackPattern = basePattern):
 		if currentAttackFigure == 3: #semicorchea
 			emit_signal("requestTimer", "semiquaver")
 		attackNumber +=1
+		
+		
+	#if attackNumber == len(attackPattern) - 1: # en el último ataque no se manda señal
+		#currentAttackFigure = attackPattern[attackNumber]
+		#attackNumber +=1
 	else:
 		attackNumber = 0
 		attackState = 0
@@ -73,7 +79,8 @@ func on_beat(currentBeat): # el _ en currentBeat es para que deje de dar por cul
 		trigger_attack_pattern(basePattern) #se llama desde el inicio
 		attackState = 1 #se empieza a telegrafiar
 		squash()
-	if currentBeat == attackStartBeat-1 + attackLength: 
+	if currentBeat == attackStartBeat + attackLength - 1: 
+		attackNumber = 0
 		trigger_attack_pattern(basePattern) #se llama desde el inicio
 		attackState = 2 #se empieza a atacar
 		#squash()
