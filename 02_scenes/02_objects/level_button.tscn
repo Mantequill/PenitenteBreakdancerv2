@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://d031o4c2o0tc7"]
+
+[ext_resource type="Texture2D" uid="uid://dxvyt75v178rk" path="res://01_assets/01_sprites/00_placeholders/ButtonSpritesPlaceholder.png" id="1_o7t5q"]
+[ext_resource type="Script" uid="uid://escflfbes164" path="res://02_scenes/02_objects/level_button.gd" id="2_ukcll"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ukcll"]
+atlas = ExtResource("1_o7t5q")
+region = Rect2(25, 25, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o7t5q"]
+atlas = ExtResource("1_o7t5q")
+region = Rect2(473, 25, 200, 200)
+
+[node name="LevelButton" type="TextureButton"]
+custom_minimum_size = Vector2(50, 50)
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+texture_normal = SubResource("AtlasTexture_ukcll")
+texture_disabled = SubResource("AtlasTexture_o7t5q")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("2_ukcll")
+
+[node name="LvlNumber" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.5
+offset_top = -25.5
+offset_right = 25.5
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

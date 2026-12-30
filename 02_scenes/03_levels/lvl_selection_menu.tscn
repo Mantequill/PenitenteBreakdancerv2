@@ -1,0 +1,59 @@
+[gd_scene load_steps=4 format=3 uid="uid://ddy52x6hx6w6f"]
+
+[ext_resource type="Texture2D" uid="uid://hj3ksdpnjy6k" path="res://01_assets/01_sprites/fondo_03.png" id="1_fsesr"]
+[ext_resource type="Script" uid="uid://du0d4x6a42ehb" path="res://02_scenes/03_levels/lvl_selection_menu.gd" id="1_yn4bf"]
+[ext_resource type="PackedScene" uid="uid://d031o4c2o0tc7" path="res://02_scenes/02_objects/level_button.tscn" id="2_au8tv"]
+
+[node name="Lvl_selectionMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yn4bf")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fsesr")
+expand_mode = 5
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 501.0
+offset_right = 129.0
+offset_bottom = 527.0
+text = "NIVELES !!!!!!!"
+
+[node name="Levels" type="Control" parent="."]
+anchors_preset = 0
+offset_left = 120.0
+offset_top = 91.0
+offset_right = 160.0
+offset_bottom = 131.0
+
+[node name="Button_lvl01" parent="Levels" instance=ExtResource("2_au8tv")]
+layout_mode = 0
+offset_right = 167.0
+offset_bottom = 334.0
+lvl_number = 1
+
+[node name="Button_lvl02" parent="Levels" instance=ExtResource("2_au8tv")]
+layout_mode = 0
+offset_left = 171.0
+offset_right = 337.0
+offset_bottom = 334.0
+lvl_number = 2
+
+[node name="Button_lvl03" parent="Levels" instance=ExtResource("2_au8tv")]
+layout_mode = 0
+offset_left = 341.0
+offset_right = 507.0
+offset_bottom = 334.0
+lvl_number = 3
