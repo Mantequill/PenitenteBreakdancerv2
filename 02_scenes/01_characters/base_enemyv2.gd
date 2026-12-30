@@ -6,17 +6,20 @@ extends Node2D
 @onready var animPlayer = $enemyAnimPlayer
 @onready var attackHitbox = $enemySprite/AttackHitbox
 @onready var attackDuration = $attackDurationTimer
+@onready var telegraphSfx = $telegraph
 
-@export var attackStartBeat: int = 5 #pulso en que se empieza a atacar
+
+@export var attackStartBeat: int = 9 #pulso en que se empieza a atacar
 
 ### variables usadas en el patrón de ataque
-var isAttacking = false #si se está atacando ahora mismo
+var attackState = 0 # 0 = no atacando; 1 = telegrafiando; 2 = atacando
 var attackNumber = 0 #nº de ataque dentro del patrón
 var currentAttackFigure = 0 #figura cuyo timer triggereará este ataque.
 ###
 
 ### patrones de ataque
-var basePattern = [1,1,2,1,1] # negra corchea semicorchea negra corchea semicorchea
+var basePattern = [1,1,2,2,1] # negra negra corchea negra negra
+var attackLength = 4 #cuántos pulsos dura el ataque (se podría calcular pero no creo que merezca la pena
 
 signal attacked() # señal que se emite al atacar
 signal requestTimer(requestedTimer) # pedir al rhythm_manager que se ponga un timer
@@ -29,15 +32,25 @@ func _ready() -> void:
 
 func squash():
 	animPlayer.play("bobbing_anim")
+	sprite.play("00_idle")
 
 func hit():
 	emit_signal("attacked")
-	attackHitbox.visible = true 
+	sprite.play("01_attacking")
 	attackDuration.start()
 
+func telegraph():
+	sprite.play("02_telegraph")
+	attackDuration.start()
+	telegraphSfx.play()
+	
+	
 func trigger_attack_pattern(attackPattern = basePattern):
 	#pegar
-	hit()
+	if attackState == 1:
+		telegraph()
+	if attackState == 2:
+		hit()
 	#calcular timer para próximo ataque
 	if attackNumber < len(attackPattern):
 		currentAttackFigure = attackPattern[attackNumber]
@@ -50,21 +63,25 @@ func trigger_attack_pattern(attackPattern = basePattern):
 		attackNumber +=1
 	else:
 		attackNumber = 0
-		isAttacking = false
+		attackState = 0
 
 func _on_attack_duration_timer_timeout() -> void:
-	attackHitbox.visible = false
+	sprite.play("00_idle")
 
 func on_beat(currentBeat): # el _ en currentBeat es para que deje de dar por culo con la alarma de que no se llama a la variable
-	if currentBeat == attackStartBeat:
+	if currentBeat == attackStartBeat-1: 
 		trigger_attack_pattern(basePattern) #se llama desde el inicio
-		isAttacking = true
-	if not isAttacking:
+		attackState = 1 #se empieza a telegrafiar
+		squash()
+	if currentBeat == attackStartBeat-1 + attackLength: 
+		trigger_attack_pattern(basePattern) #se llama desde el inicio
+		attackState = 2 #se empieza a atacar
+		#squash()
+	if attackState == 0:
 		squash()
 
 func on_measure(_currentMeasure):
 	pass
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 #func _process(delta: float) -> void:
 	#pass

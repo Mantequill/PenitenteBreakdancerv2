@@ -11,6 +11,8 @@ var enemyAttackTime: float # momento en que atacó enemigo por última vez
 var playerParryTime: float # momento en que se hizo parry por última vez
 var parryTimeDifference: float # diferencia de tiempo entre el ataque y el parry
 
+var spawningBeat: Array = [15, 30, 35] # hay que suscribir al reportBeat del rhythm manager
+
 @export var gracePeriodSeconds = 0.2 # distancia máxima entre parry y ataque donde se considera exitoso
 
 @onready var leftAttLoc = $leftAttackMarker # punto de spawn izquierdo
