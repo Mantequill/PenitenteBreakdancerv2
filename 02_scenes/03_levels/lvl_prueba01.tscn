@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1d68or1dtodn"]
+
+[ext_resource type="PackedScene" uid="uid://ukhreigc4jj5" path="res://02_scenes/03_levels/lvl1.tscn" id="1_rawdt"]
+[ext_resource type="AudioStream" uid="uid://b0ab32cf2v5qe" path="res://01_assets/03_sound/02_music/PBD_lvl01_115bpm_v01.mp3" id="2_7yyqq"]
+
+[node name="lvl1" instance=ExtResource("1_rawdt")]
+
+[node name="rhythm_manager" parent="." index="1"]
+stream = ExtResource("2_7yyqq")
+bpm = 115

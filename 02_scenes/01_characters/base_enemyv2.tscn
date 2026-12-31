@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://domhta5hubogc"]
+[gd_scene load_steps=16 format=3 uid="uid://domhta5hubogc"]
 
 [ext_resource type="Script" uid="uid://biodkuypek5da" path="res://02_scenes/01_characters/base_enemyv2.gd" id="1_q8ed7"]
 [ext_resource type="Texture2D" uid="uid://b4ilk8cxmc8xc" path="res://01_assets/01_sprites/00_placeholders/gumbaPapped.jpg" id="2_ee8ph"]
@@ -6,7 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://bkscsk4qev05m" path="res://01_assets/01_sprites/00_placeholders/gumba.jpg" id="2_lhmwl"]
 [ext_resource type="Texture2D" uid="uid://dyxfy5b5smpar" path="res://01_assets/01_sprites/00_placeholders/gumbaDead.jpg" id="3_5lowy"]
 [ext_resource type="Texture2D" uid="uid://bymj81jyomvwh" path="res://01_assets/01_sprites/00_placeholders/gumbaTelegraph.jpg" id="4_5lowy"]
-[ext_resource type="AudioStream" uid="uid://pya5rm3tcvjs" path="res://01_assets/03_sound/01_sfx/dry-fart_3.mp3" id="7_gthhh"]
+[ext_resource type="AudioStream" uid="uid://brx6kj2bsebys" path="res://01_assets/03_sound/01_sfx/PBD_warning_2beats_v01.mp3" id="7_5f856"]
+[ext_resource type="AudioStream" uid="uid://8ubs4sabdp83" path="res://01_assets/03_sound/01_sfx/PBD_attack_good_v01.mp3" id="8_5f856"]
 
 [sub_resource type="Animation" id="Animation_1pn1v"]
 length = 0.001
@@ -159,6 +160,9 @@ texture = ExtResource("2_icr60")
 wait_time = 0.2
 
 [node name="telegraph" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("7_gthhh")
+stream = ExtResource("7_5f856")
+
+[node name="metronome" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_5f856")
 
 [connection signal="timeout" from="attackDurationTimer" to="." method="_on_attack_duration_timer_timeout"]
