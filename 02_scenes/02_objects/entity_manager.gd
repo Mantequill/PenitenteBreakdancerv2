@@ -26,6 +26,11 @@ var parryTimeDifference: float # diferencia de tiempo entre el ataque y el parry
 
 var spawningBeat: Array = [15, 30, 35] # hay que suscribir al reportBeat del rhythm manager
 
+@onready var perfectSfx = $sounds/perfectSfx
+@onready var goodSfx = $sounds/goodSfx
+@onready var badSfx = $sounds/badSfx
+@onready var nullSfx = $sounds/nullSfx
+
 @export var gracePeriodSeconds = 0.2 # distancia máxima entre parry y ataque donde se considera exitoso
 
 @onready var leftAttLoc = $leftAttackMarker # punto de spawn izquierdo
