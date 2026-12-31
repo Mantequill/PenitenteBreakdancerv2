@@ -3,8 +3,8 @@ extends Node2D
 @onready var player = $player # no se puede hacer preload porque necesito referenciar la instancia concreta de jugador
 @onready var parriedTimer = $playerParried
 @onready var enemyAttackedTimer = $enemyAttacked
-var parrying: bool = false
-var enemyAttacking: bool = false
+var parrying: int = 0
+var enemyAttacking: int = 0
 var successfulParry: bool = false
 
 # estético
@@ -30,29 +30,33 @@ var spawningBeat: Array = [15, 30, 35] # hay que suscribir al reportBeat del rhy
 
 @onready var leftAttLoc = $leftAttackMarker # punto de spawn izquierdo
 @onready var rightAttLoc = $rightAttackMarker # punto de spawn derecho
+@onready var sideArray = [leftAttLoc, leftAttLoc, rightAttLoc]
 
 signal newEnemySpawned(enemy) #se emite señal cada vez que se spawnea enemigo.
 
 func _process(_delta):
-	if enemyAttacking:
-		if parrying:
+	if enemyAttacking != 0:
+		if parrying == enemyAttacking:
 			successfulParry = true
 		
 	
 func _ready() -> void:
 	player.parried.connect(on_player_parried) # esta función se llama cada vez que el jugador hace parry
-	spawn_enemy(baseEnemy, rightAttLoc.position) # se spawnea enemigo base en punto de spawn derecho
+	spawn_enemy(baseEnemy, 2, 5) # se spawnea enemigo base en punto de spawn derecho
+	spawn_enemy(baseEnemy, 1, 17)
 	parriedTimer.set_wait_time(gracePeriodSeconds)
 
-func spawn_enemy(enemyType, spawnPosition = Vector2(0,0) ):
+func spawn_enemy(enemyType, spawnSide, startingBeat):
 	var newEnemy = enemyType.instantiate() #se instancia el tipo de enemigo
-	newEnemy.position = spawnPosition #determinar posición de spawn
+	newEnemy.position = sideArray[spawnSide].position #determinar posición de spawn
+	newEnemy.side = spawnSide
+	newEnemy.attackStartBeat = startingBeat
 	add_child(newEnemy) #se añade a la pantalla
 	newEnemy.attacked.connect(on_enemy_attacked) #se conecta su señal
 	emit_signal("newEnemySpawned", newEnemy)
 
-func on_player_parried():
-	parrying = true
+func on_player_parried(side):
+	parrying = side
 	parriedTimer.start()
 	#playerParryTime = Time.get_unix_time_from_system() # tiempo actual
 	#parryTimeDifference = abs(playerParryTime - enemyAttackTime) # calcular diferencia entre momento de ataque de enemigo y parry
@@ -62,17 +66,17 @@ func on_player_parried():
 		#print("fail")
 		# 
 	
-func on_enemy_attacked():
-	enemyAttacking = true
+func on_enemy_attacked(receivedSide):
+	enemyAttacking = receivedSide
 	enemyAttackedTimer.start()
 	#enemyAttackTime = Time.get_unix_time_from_system() #tiempo actual
 
 func _on_player_parried_timeout() -> void:
-	parrying = false
+	parrying = 0
+	player.sprite.play("idle")
 
 func _on_enemy_attacked_timeout() -> void:
 	if successfulParry:
-
 		successful_parry()
 	else:
 
