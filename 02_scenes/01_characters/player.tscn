@@ -1,7 +1,36 @@
-[gd_scene load_steps=6 format=3 uid="uid://csv2ogp473m0u"]
+[gd_scene load_steps=9 format=3 uid="uid://csv2ogp473m0u"]
 
 [ext_resource type="Script" uid="uid://cofc0oqsx6b8u" path="res://02_scenes/01_characters/player.gd" id="1_8nxsv"]
-[ext_resource type="Texture2D" uid="uid://ceswxfoul456l" path="res://icon.svg" id="1_un0qr"]
+[ext_resource type="Texture2D" uid="uid://q5xd3tn6gi3g" path="res://01_assets/01_sprites/00_placeholders/player.jpg" id="2_nd3oh"]
+[ext_resource type="Texture2D" uid="uid://c1mflt2adbiol" path="res://01_assets/01_sprites/00_placeholders/playerLeft.jpg" id="3_uokla"]
+[ext_resource type="Texture2D" uid="uid://dl5j6nck0jrk8" path="res://01_assets/01_sprites/00_placeholders/playerRight.jpg" id="4_03svv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qihvd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nd3oh")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_uokla")
+}],
+"loop": true,
+"name": &"left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_03svv")
+}],
+"loop": true,
+"name": &"right",
+"speed": 5.0
+}]
 
 [sub_resource type="Animation" id="Animation_8nxsv"]
 resource_name = "Parry"
@@ -43,17 +72,18 @@ _data = {
 [node name="player" type="Node2D"]
 script = ExtResource("1_8nxsv")
 
-[node name="PlaceHolder" type="Sprite2D" parent="."]
+[node name="sprites" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.8, 1)
-texture = ExtResource("1_un0qr")
+sprite_frames = SubResource("SpriteFrames_qihvd")
+animation = &"idle"
 
 [node name="animPlayer" type="AnimationPlayer" parent="."]
-root_node = NodePath("../PlaceHolder")
+root_node = NodePath("../sprites")
 libraries = {
 &"": SubResource("AnimationLibrary_nd3oh")
 }
 
 [node name="parryCooldown" type="Timer" parent="."]
-wait_time = 0.1
+wait_time = 0.2
 
 [connection signal="timeout" from="parryCooldown" to="." method="_on_parry_cooldown_timeout"]

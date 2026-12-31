@@ -8,6 +8,7 @@ stream = ExtResource("1_d5kjr")
 script = ExtResource("1_nwicq")
 
 [node name="start_timer" type="Timer" parent="."]
+wait_time = 0.4
 
 [node name="debugLabel" type="Label" parent="."]
 offset_left = 30.0
