@@ -7,9 +7,10 @@ extends Node2D
 @onready var attackHitbox = $enemySprite/AttackHitbox
 @onready var attackDuration = $attackDurationTimer
 @onready var telegraphSfx = $telegraph
+@onready var metronomeSfx = $metronome
 
 
-@export var attackStartBeat: int = 9 #pulso en que se empieza a atacar
+@export var attackStartBeat: int = 4 #pulso en que se empieza a atacar
 
 ### variables usadas en el patrón de ataque
 var attackState = 0 # 0 = no atacando; 1 = telegrafiando; 2 = atacando
@@ -18,7 +19,7 @@ var currentAttackFigure = 0 #figura cuyo timer triggereará este ataque.
 ###
 
 ### patrones de ataque
-var basePattern = [1,1,2,2,1] # negra negra corchea negra negra
+@export var basePattern = [1,1,1,1] # negra negra corchea negra negra
 var attackLength = 4 #cuántos pulsos dura el ataque (se podría calcular pero no creo que merezca la pena
 
 signal attacked() # señal que se emite al atacar
@@ -37,13 +38,13 @@ func squash():
 func hit():
 	emit_signal("attacked")
 	sprite.play("01_attacking")
+	telegraphSfx.play()
 	attackDuration.start()
 
 func telegraph():
 	sprite.play("02_telegraph")
 	attackDuration.start()
 	telegraphSfx.play()
-	
 	
 func trigger_attack_pattern(attackPattern = basePattern):
 	#pegar
@@ -69,6 +70,7 @@ func _on_attack_duration_timer_timeout() -> void:
 	sprite.play("00_idle")
 
 func on_beat(currentBeat): # el _ en currentBeat es para que deje de dar por culo con la alarma de que no se llama a la variable
+	metronomeSfx.play()
 	if currentBeat == attackStartBeat-1: 
 		trigger_attack_pattern(basePattern) #se llama desde el inicio
 		attackState = 1 #se empieza a telegrafiar

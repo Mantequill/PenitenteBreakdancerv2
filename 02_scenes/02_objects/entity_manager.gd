@@ -13,6 +13,11 @@ var parryTimeDifference: float # diferencia de tiempo entre el ataque y el parry
 
 var spawningBeat: Array = [15, 30, 35] # hay que suscribir al reportBeat del rhythm manager
 
+@onready var perfectSfx = $sounds/perfectSfx
+@onready var goodSfx = $sounds/goodSfx
+@onready var badSfx = $sounds/badSfx
+@onready var nullSfx = $sounds/nullSfx
+
 @export var gracePeriodSeconds = 0.2 # distancia máxima entre parry y ataque donde se considera exitoso
 
 @onready var leftAttLoc = $leftAttackMarker # punto de spawn izquierdo
@@ -36,8 +41,10 @@ func on_player_parried():
 	parryTimeDifference = abs(playerParryTime - enemyAttackTime) # calcular diferencia entre momento de ataque de enemigo y parry
 	if parryTimeDifference < gracePeriodSeconds: # comprobar si la diferencia es menor al tiempo de gracia
 		print("success")
+		perfectSfx.play()
 	else:
 		print("fail")
+		badSfx.play()
 	
 func on_enemy_attacked():
 	enemyAttackTime = Time.get_unix_time_from_system() #tiempo actual
