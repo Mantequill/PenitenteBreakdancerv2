@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://r6m2we1oc3lr"]
+[gd_scene load_steps=9 format=3 uid="uid://r6m2we1oc3lr"]
 
 [ext_resource type="Script" uid="uid://by6felh5raoq7" path="res://02_scenes/02_objects/entity_manager.gd" id="1_xxbdp"]
 [ext_resource type="PackedScene" uid="uid://csv2ogp473m0u" path="res://02_scenes/01_characters/player.tscn" id="3_4rjxj"]
 [ext_resource type="Shader" uid="uid://qvalovk7523v" path="res://02_scenes/02_objects/vignette_mat.gdshader" id="3_okw3b"]
 [ext_resource type="AudioStream" uid="uid://b27ayy3rdcpvu" path="res://01_assets/03_sound/01_sfx/PBD_attack_bad_v01.mp3" id="4_o3b7b"]
 [ext_resource type="AudioStream" uid="uid://8ubs4sabdp83" path="res://01_assets/03_sound/01_sfx/PBD_attack_good_v01.mp3" id="5_2re55"]
+[ext_resource type="AudioStream" uid="uid://cj8jphwjee7fo" path="res://01_assets/03_sound/01_sfx/PBD_attack_perfect_v01.mp3" id="5_g5uwh"]
 [ext_resource type="AudioStream" uid="uid://bk6fb68bv2y" path="res://01_assets/03_sound/01_sfx/PBD_attack_none_v01.mp3" id="6_g5uwh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y66a1"]
@@ -54,6 +55,9 @@ one_shot = true
 
 [node name="PbdAttackBadV01" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("4_o3b7b")
+
+[node name="PbdAttackPerfectV01" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource("5_g5uwh")
 
 [node name="PbdAttackGoodV01" type="AudioStreamPlayer" parent="SFX"]
 stream = ExtResource("5_2re55")

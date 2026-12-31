@@ -12,9 +12,9 @@ var successfulParry: bool = false
 
 #sfx
 @onready var failedParrySFX = $SFX/PbdAttackBadV01
-@onready var successfulParrySFX = $SFX/PbdAttackGoodV01
+@onready var successfulParrySFX = $SFX/PbdAttackPerfectV01
+@onready var mediumParrySFX = $SFX/PbdAttackGoodV01
 @onready var noneParrySFX = $SFX/PbdAttackNoneV01
-
 
 #####lista de enemigos
 var baseEnemy = preload("res://02_scenes/01_characters/base_enemyv2.tscn")
@@ -26,10 +26,7 @@ var parryTimeDifference: float # diferencia de tiempo entre el ataque y el parry
 
 var spawningBeat: Array = [15, 30, 35] # hay que suscribir al reportBeat del rhythm manager
 
-@onready var perfectSfx = $sounds/perfectSfx
-@onready var goodSfx = $sounds/goodSfx
-@onready var badSfx = $sounds/badSfx
-@onready var nullSfx = $sounds/nullSfx
+
 
 @export var gracePeriodSeconds = 0.2 # distancia máxima entre parry y ataque donde se considera exitoso
 
@@ -94,6 +91,7 @@ func successful_parry():
 	print("success")
 	successfulParrySFX.play()
 	pass
+
 func get_hurt():
 	print("fail")
 	vignette.material.set_shader_parameter("MainAlpha", 0.75)

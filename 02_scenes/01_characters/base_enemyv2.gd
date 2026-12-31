@@ -36,10 +36,10 @@ func squash():
 	sprite.play("00_idle")
 
 func hit():
+	#telegraphSfx.play()
 	emit_signal("attacked", side)
 	attackDuration.start()
 	sprite.play("01_attacking")
-	telegraphSfx.play()
 	attackDuration.start()
 
 
