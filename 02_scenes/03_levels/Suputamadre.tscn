@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://eysmbh3ydq3u"]
+
+[ext_resource type="Script" uid="uid://b4td44wj80cxv" path="res://02_scenes/04_gameState/rhythm_manager_v02.gd" id="1_1doft"]
+[ext_resource type="AudioStream" uid="uid://bbaiponwpxqwd" path="res://01_assets/03_sound/02_music/PBD_lvl02_125bpm_v01.mp3" id="1_dj2hd"]
+[ext_resource type="AudioStream" uid="uid://8ubs4sabdp83" path="res://01_assets/03_sound/01_sfx/PBD_attack_good_v01.mp3" id="4_hb7ui"]
+[ext_resource type="Script" uid="uid://bbsoee8nj1ppv" path="res://02_scenes/04_gameState/metronome.gd" id="5_k4eq5"]
+
+[node name="Suputamadre" type="Node2D"]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_dj2hd")
+
+[node name="RhythmManager2" type="Node" parent="." node_paths=PackedStringArray("song")]
+script = ExtResource("1_1doft")
+bpm = 125.0
+song = NodePath("../Music")
+
+[node name="Metronome" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hb7ui")
+script = ExtResource("5_k4eq5")

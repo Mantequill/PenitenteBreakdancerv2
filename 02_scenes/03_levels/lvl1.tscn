@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://ukhreigc4jj5"]
+[gd_scene load_steps=5 format=3 uid="uid://ukhreigc4jj5"]
 
 [ext_resource type="Texture2D" uid="uid://hj3ksdpnjy6k" path="res://01_assets/01_sprites/fondo_03.png" id="1_hesr7"]
 [ext_resource type="PackedScene" uid="uid://cakg4yj24uwbw" path="res://02_scenes/02_objects/rhythm_manager.tscn" id="1_wvgki"]
 [ext_resource type="PackedScene" uid="uid://r6m2we1oc3lr" path="res://02_scenes/02_objects/entity_manager.tscn" id="3_nv7c2"]
+[ext_resource type="AudioStream" uid="uid://bve80ldutpsbx" path="res://01_assets/03_sound/02_music/batting_show_audio.mp3" id="4_nv7c2"]
 
 [node name="lvl1" type="Node2D"]
 
@@ -11,6 +12,10 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("1_hesr7")
 centered = false
 
-[node name="rhythm_manager" parent="." instance=ExtResource("1_wvgki")]
+[node name="rhythm_manager" parent="." node_paths=PackedStringArray("song") instance=ExtResource("1_wvgki")]
+song = NodePath("../Song")
 
 [node name="entityManager" parent="." instance=ExtResource("3_nv7c2")]
+
+[node name="Song" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_nv7c2")

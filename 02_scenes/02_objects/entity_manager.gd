@@ -64,7 +64,7 @@ func on_player_parried(side):
 	#parryTimeDifference = abs(playerParryTime - enemyAttackTime) # calcular diferencia entre momento de ataque de enemigo y parry
 	#if parryTimeDifference < gracePeriodSeconds: # comprobar si la diferencia es menor al tiempo de gracia
 		#print("success")
-	#else:
+	#else: 
 		#print("fail")
 		# 
 	

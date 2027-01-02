@@ -1,9 +1,11 @@
-extends AudioStreamPlayer
+class_name Conductor
+extends Node
 
 @onready var entityManager = $"../entityManager"
 
 @export var bpm: int = 120 #beats per minute
 @export var measures: int = 4 # tiempos por compás
+@export var song: AudioStreamPlayer
 
 signal beat(position) #reports song position in beats in every beat
 signal measure(position) #reports measure (posición en el compás) de cada beat
@@ -41,12 +43,12 @@ func _ready() -> void:
 	###
 	entityManager.newEnemySpawned.connect(subscribe_to_newEnemy_requests)
 	
-	play() #iniciar canción
+	song.play() #iniciar canción
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	songPosition = get_playback_position() + AudioServer.get_time_since_last_mix() #song position in seconds?
+	songPosition = song.get_playback_position() + AudioServer.get_time_since_last_mix() #song position in seconds?
 	songPosition -= AudioServer.get_output_latency() #compensar posible latencia
 	songPositionInBeats = int(floor(songPosition / secondsPerBeat)) + beatsBeforeStart #flooring it makes us get last beat which we already passed
 	_report_beat()
@@ -70,8 +72,8 @@ func play_with_beat_offset(num=0): # how many beats before song actually starts 
 	startTimer.start()
 
 func play_from_beat(startingBeat, offset): # utility function. plays song from inputted beat
-	play() #plays song
-	seek(startingBeat * secondsPerBeat) #fast forwards song to selected beat
+	song.play() #plays song
+	song.seek(startingBeat * secondsPerBeat) #fast forwards song to selected beat
 	beatsBeforeStart = offset
 	
 	currentMeasure = startingBeat % measures #aligns beats with starting beat
@@ -84,7 +86,7 @@ func _on_start_timer_timeout() -> void:
 		startTimer.wait_time = startTimer.wait_time - (AudioServer.get_time_to_next_mix() + AudioServer.get_output_latency())
 		startTimer.start()
 	else:
-		play()
+		song.play()
 		startTimer.stop()
 	_report_beat()
 

@@ -1,16 +1,15 @@
 extends Node2D
 
 @onready var rhythmManager = $"../../rhythm_manager" # manejador de ritmo. Se implementa así para implementar la instancia específica de rhythm manager y no el archivo sin más
-@onready var player = $"../player" # ídem
+#@onready var player = $"../player" # ídem
 @onready var sprite = $enemySprite
 @onready var animPlayer = $enemyAnimPlayer
-@onready var attackHitbox = $enemySprite/AttackHitbox
-@onready var attackDuration = $attackDurationTimer
+#@onready var attackHitbox = $enemySprite/AttackHitbox
+#@onready var attackDuration = $attackDurationTimer
 @onready var telegraphSfx = $telegraph
 @onready var metronomeSfx = $metronome
 
-
-@export var attackStartBeat: int = 4 #pulso en que se empieza a atacar
+@export var attackStartBeat: int = 0 #pulso en que se empieza a atacar
 
 ### variables usadas en el patrón de ataque
 var attackState = 0 # 0 = no atacando; 1 = telegrafiando; 2 = atacando
@@ -27,25 +26,27 @@ signal requestTimer(requestedTimer) # pedir al rhythm_manager que se ponga un ti
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	pass
 	rhythmManager.beat.connect(on_beat) #se recibe posición en canción
 	rhythmManager.measure.connect(on_measure) #se recibe posición en compás
 	rhythmManager.attackSignal.connect(trigger_attack_pattern) # se recibe señal de atacar
 
 func squash():
-	animPlayer.play("bobbing_anim")
-	sprite.play("00_idle")
+	pass
+	#animPlayer.play("bobbing_anim")
+	#sprite.play("00_idle")
 
 func hit():
 	#telegraphSfx.play()
 	emit_signal("attacked", side)
-	attackDuration.start()
+	#attackDuration.start()
 	sprite.play("01_attacking")
-	attackDuration.start()
+	#attackDuration.start()
 
 
 func telegraph():
 	sprite.play("02_telegraph")
-	attackDuration.start()
+	#attackDuration.start()
 	telegraphSfx.play()
 	
 func trigger_attack_pattern(attackPattern = basePattern):
@@ -97,7 +98,8 @@ func on_beat(currentBeat): # el _ en currentBeat es para que deje de dar por cul
 		attackState = 2 #se empieza a atacar
 		#squash()
 	if attackState == 0:
-		squash()
+		pass
+		#squash()
 
 func on_measure(_currentMeasure):
 	pass
